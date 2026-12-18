@@ -161,8 +161,8 @@ export function CustomersPage() {
                 </div>
                 <p className="mt-3 truncate text-sm text-pearl/55">{[c.email, c.phone].filter(Boolean).join(' · ') || 'Sem contato'}</p>
                 <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
-                  <div><p className="text-xs uppercase tracking-wider text-pearl/40">Pedidos</p><p className="font-display text-2xl tabular-nums text-pearl">{c.orders ?? 0}</p></div>
-                  <div><p className="text-xs uppercase tracking-wider text-pearl/40">Total gasto</p><p className="font-display text-2xl tabular-nums text-gold-300">{usd(c.spentCents ?? 0)}</p></div>
+                  <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-pearl/40">Pedidos</p><p className="break-words font-display text-2xl tabular-nums text-pearl">{c.orders ?? 0}</p></div>
+                  <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-pearl/40">Total gasto</p><p className="break-words font-display text-2xl tabular-nums text-gold-300">{usd(c.spentCents ?? 0)}</p></div>
                 </div>
                 <p className="mt-2 text-xs text-pearl/40">{c.lastPurchaseAt ? `Última compra em ${fmtDate(c.lastPurchaseAt)}` : 'Ainda não comprou'}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
