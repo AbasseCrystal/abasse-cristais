@@ -214,14 +214,16 @@ export function CustomersPage() {
               <ul className="max-h-[50vh] divide-y divide-white/[0.06] overflow-y-auto">
                 {dialog.customer.sales.map((s) => (
                   <li key={s.id}>
-                    <Link href={href(`/admin/sales/${s.id}`)} className="flex items-center gap-3 py-3 transition-colors hover:text-gold-300">
-                      <span className="w-14 font-display text-lg text-gold-300">#{s.number}</span>
-                      <span className="min-w-0 flex-1">
+                    <Link href={href(`/admin/sales/${s.id}`)} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-3 transition-colors hover:text-gold-300">
+                      <span className="w-14 shrink-0 font-display text-lg text-gold-300">#{s.number}</span>
+                      <span className="min-w-40 flex-1">
                         <span className="block truncate text-sm text-pearl">{s.items.map((i) => `${i.productName} ${i.mode === 'WEIGHT' ? formatGrams(i.quantity) : `×${i.quantity}`}`).join(' · ')}</span>
                         <span className="text-xs text-pearl/45">{fmtDate(s.soldAt)}{s.shippingMethod ? ` · ${s.shippingMethod}` : ''}{s.trackingCode ? ` · ${s.trackingCode}` : ''}</span>
                       </span>
-                      <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[s.status]}`}>{STATUS_LABELS[s.status]}</span>
-                      <span className="min-w-0 shrink-0 break-words text-right text-sm font-semibold tabular-nums text-pearl">{usd(s.totalCents)}</span>
+                      <span className="ml-auto flex shrink-0 items-center gap-2">
+                        <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[s.status]}`}>{STATUS_LABELS[s.status]}</span>
+                        <span className="break-words text-right text-sm font-semibold tabular-nums text-pearl">{usd(s.totalCents)}</span>
+                      </span>
                     </Link>
                   </li>
                 ))}
