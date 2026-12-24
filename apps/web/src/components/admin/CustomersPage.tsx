@@ -221,7 +221,7 @@ export function CustomersPage() {
                         <span className="text-xs text-pearl/45">{fmtDate(s.soldAt)}{s.shippingMethod ? ` · ${s.shippingMethod}` : ''}{s.trackingCode ? ` · ${s.trackingCode}` : ''}</span>
                       </span>
                       <span className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${STATUS_STYLE[s.status]}`}>{STATUS_LABELS[s.status]}</span>
-                      <span className="w-24 text-right text-sm font-semibold tabular-nums text-pearl">{usd(s.totalCents)}</span>
+                      <span className="min-w-0 shrink-0 break-words text-right text-sm font-semibold tabular-nums text-pearl">{usd(s.totalCents)}</span>
                     </Link>
                   </li>
                 ))}
