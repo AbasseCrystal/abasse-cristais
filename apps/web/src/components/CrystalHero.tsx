@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { site } from '@/content/site';
@@ -8,45 +9,25 @@ import { generalMessage } from '@/lib/whatsapp';
 import { ArrowIcon, GlobeIcon, WhatsAppIcon } from './icons';
 import { WhatsAppLink } from '@/components/WhatsAppLink';
 
-/**
- * A still, line-art crystal — deliberately not a toy to spin or tap. A thin orbit ring with a couple
- * of accent dots nods at a technical diagram rather than a product render.
- */
-function CrystalArt() {
-  return (
-    <div className="absolute inset-0 grid place-items-center lg:pl-[40%]" aria-hidden="true">
-      <div className="absolute h-[70%] w-[70%] rounded-full bg-gold-500/15 blur-[110px]" />
-      <svg viewBox="0 0 320 360" className="relative h-[52%] max-h-[520px] drop-shadow-[0_0_60px_rgb(224_189_122/0.35)]">
-        <defs>
-          <linearGradient id="crystalFace" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f5f0e6" />
-            <stop offset="1" stopColor="#c9a35c" />
-          </linearGradient>
-        </defs>
-        <circle cx="160" cy="190" r="130" fill="none" stroke="#efd9a8" strokeOpacity="0.16" strokeWidth="1" />
-        <circle cx="160" cy="60" r="3" fill="#8fb6e8" />
-        <circle cx="286" cy="190" r="3" fill="#efd9a8" fillOpacity="0.7" />
-        <g transform="translate(60,70)">
-          <polygon points="100,8 160,56 160,178 100,250 40,178 40,56" fill="url(#crystalFace)" opacity="0.28" stroke="#efd9a8" strokeWidth="1.25" />
-          <polygon points="100,8 132,56 100,250 68,56" fill="#efd9a8" opacity="0.4" />
-          <polygon points="40,56 68,56 100,250 40,178" fill="#c9a35c" opacity="0.38" />
-          <polygon points="160,56 132,56 100,250 160,178" fill="#8fb6e8" opacity="0.26" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 export function CrystalHero() {
   const { m, href } = useI18n();
   const h = m.home.hero;
 
   return (
-    <section className="relative min-h-[100svh] select-none overflow-hidden">
-      <CrystalArt />
+    <section className="relative min-h-[100svh] select-none overflow-hidden bg-navy-950">
+      {/* A real crystal cluster, not an illustration — the brand should look like it sells the real thing. */}
+      <Image
+        src="/hero-crystal.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[65%_center]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-navy-950/50" />
 
-      {/* Text on top; only the buttons capture clicks */}
-      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-start px-5 pb-16 pt-[calc(46svh+4rem)] sm:px-8 lg:justify-center lg:pb-24 lg:pt-24">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-5 py-28 sm:px-8">
         <div className="max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -95,7 +76,7 @@ export function CrystalHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.9 }}
-            className="pointer-events-auto mt-7 flex flex-wrap gap-3"
+            className="mt-7 flex flex-wrap gap-3"
           >
             <Link href={href('/products')} className="btn btn-primary">
               {h.explore} <ArrowIcon />
